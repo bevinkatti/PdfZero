@@ -1404,25 +1404,37 @@ export default function ImageToPdf() {
 
               {output && (
                 <div className={styles.successBox} role="status">
-                  <Check size={15} />
-                  <div>
-                    <strong>PDF ready</strong>
-                    <span>
-                      {output.pages} {output.pages === 1 ? 'page' : 'pages'} ·{' '}
-                      {readableFileSize(output.byteLength)}
+                  <div className={styles.successHeader}>
+                    <span className={styles.successBadge}>
+                      <Check size={14} />
                     </span>
+                    <div className={styles.successMeta}>
+                      <strong>PDF ready</strong>
+                      <span>
+                        {output.pages} {output.pages === 1 ? 'page' : 'pages'} ·{' '}
+                        {readableFileSize(output.byteLength)}
+                      </span>
+                    </div>
                   </div>
-                  <a href={output.url} download={output.filename}>
-                    <ArrowDownToLine size={13} /> Save PDF
-                  </a>
-                  <a href={output.url} target="_blank" rel="noreferrer">
-                    <FileText size={13} /> Open PDF
-                  </a>
-                  {supportsFileShare && (
-                    <button type="button" onClick={sharePdf}>
-                      <Share2 size={13} /> Share
-                    </button>
-                  )}
+                  <div
+                    className={`${styles.successActions} ${supportsFileShare ? styles.successActionsThree : ''}`}
+                  >
+                    <a
+                      href={output.url}
+                      download={output.filename}
+                      className={styles.successPrimaryBtn}
+                    >
+                      <ArrowDownToLine size={14} /> Save PDF
+                    </a>
+                    <a href={output.url} target="_blank" rel="noreferrer">
+                      <FileText size={14} /> Open PDF
+                    </a>
+                    {supportsFileShare && (
+                      <button type="button" onClick={sharePdf}>
+                        <Share2 size={14} /> Share
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
 
