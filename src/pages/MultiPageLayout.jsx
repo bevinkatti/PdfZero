@@ -208,8 +208,10 @@ export default function MultiPageLayout() {
     <Navbar variant="app" />
     <main className={styles.main}>
       <header className={styles.pageHeader}>
-        <div className={styles.eyebrow}><Grid2X2 size={14} /> PDF TOOL · PAGE LAYOUT</div>
-        <h1>Multi-Page Layout Studio</h1>
+        <div>
+          <div className={styles.eyebrow}><Grid2X2 size={13} /> PDF TOOL · PAGE LAYOUT</div>
+          <h1>Multi-Page Layout Studio</h1>
+        </div>
         <p>Arrange pages from an existing PDF into a print-ready sheet layout.</p>
       </header>
       <div className={styles.workspace}>
@@ -218,22 +220,34 @@ export default function MultiPageLayout() {
           <div className={styles.previewTopbar}>
             <div><span className={styles.previewHeading}>Sheet preview</span><span className={styles.previewMeta}>{file ? 'Pages ' + startPage + '–' + endPage + ' of ' + pageCount : 'Live layout preview'}</span></div>
             <div className={styles.previewActions}>
-              <button type="button" aria-label="Zoom out" onClick={() => setZoom((v) => Math.max(70, v - 10))} disabled={zoom <= 70}><Minus size={15} /></button>
-              <span aria-live="polite">{zoom}%</span>
-              <button type="button" aria-label="Zoom in" onClick={() => setZoom((v) => Math.min(130, v + 10))} disabled={zoom >= 130}><Plus size={15} /></button>
+              <button type="button" aria-label="Zoom out" onClick={() => setZoom((v) => Math.max(70, v - 10))} disabled={zoom <= 70}><Minus size={14} /></button>
+              <span className={styles.zoomValue} aria-live="polite">{zoom}%</span>
+              <button type="button" aria-label="Zoom in" onClick={() => setZoom((v) => Math.min(130, v + 10))} disabled={zoom >= 130}><Plus size={14} /></button>
             </div>
           </div>
           <div {...getRootProps({ className: styles.previewStage + (!file ? ' ' + styles.previewStageEmpty : '') + (isDragActive ? ' ' + styles.previewDragActive : '') })}>
             {busyLoading && <div className={styles.previewState}><Loader2 className={styles.spin} size={26} /><strong>Reading your PDF…</strong><span>Checking its pages in this browser</span></div>}
-            {!busyLoading && !file && <div className={styles.previewDropzone}>
-              <div className={styles.previewUploadIcon}><Upload size={28} /></div>
+            {!busyLoading && !file && <div
+              className={styles.emptyPageCard}
+              onClick={() => !busyLoading && open()}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if ((event.key === 'Enter' || event.key === ' ') && !busyLoading) {
+                  event.preventDefault()
+                  open()
+                }
+              }}
+            >
+              <div className={styles.previewUploadIcon}><Upload size={24} /></div>
               <strong>{isDragActive ? 'Drop your PDF here' : 'Drop your PDF here'}</strong>
               <span>Arrange multiple PDF pages on a single sheet with your preferred layout.</span>
+              <div className={styles.formatChips} aria-hidden="true"><span>PDF · Multi-page</span></div>
               <button type="button" className={styles.choosePdfBtn} disabled={busyLoading} onClick={(event) => { event.stopPropagation(); open() }}><Upload size={15} /> Choose PDF</button>
               <div className={styles.previewLocalNote}><AlertCircle size={13} /> Your PDF is processed locally and never uploaded.</div>
               {fileError && <p className={styles.previewFileError} role="alert">{fileError}</p>}
             </div>}
-            {!busyLoading && file && dimensions && <div className={styles.sheetWrap} style={{ maxWidth: (760 * zoom / 100) + 'px', aspectRatio: dimensions.width + ' / ' + dimensions.height }} aria-label={'Output sheet ' + (sheetIndex + 1)}>
+            {!busyLoading && file && dimensions && <div className={styles.sheetWrap} style={{ maxWidth: Math.round(Math.min(600, 420 * (dimensions.width / dimensions.height)) * zoom / 100) + 'px', aspectRatio: dimensions.width + ' / ' + dimensions.height }} aria-label={'Output sheet ' + (sheetIndex + 1)}>
               <div className={styles.sheetPaper}>{Array.from({ length: Math.min(dimensions.pagesPerSheet, Math.max(0, pageCount - sheetIndex * dimensions.pagesPerSheet)) }, (_, slot) => {
                 const number = sheetIndex * dimensions.pagesPerSheet + slot + 1
                 const cell = getCellRect(dimensions, slot)
@@ -249,59 +263,76 @@ export default function MultiPageLayout() {
           </div>
           <div className={styles.previewFooter}>
             <div className={styles.sheetNav}>
-              <button type="button" aria-label="Previous output sheet" onClick={() => setSheetIndex((v) => Math.max(0, v - 1))} disabled={!file || sheetIndex === 0}><ChevronLeft size={17} /></button>
+              <button type="button" aria-label="Previous output sheet" onClick={() => setSheetIndex((v) => Math.max(0, v - 1))} disabled={!file || sheetIndex === 0}><ChevronLeft size={16} /></button>
               <span>Sheet <strong>{file ? Math.min(sheetIndex + 1, Math.max(count, 1)) : '—'}</strong> of {file ? count : '—'}</span>
-              <button type="button" aria-label="Next output sheet" onClick={() => setSheetIndex((v) => Math.min(count - 1, v + 1))} disabled={!file || sheetIndex >= count - 1}><ChevronRight size={17} /></button>
+              <button type="button" aria-label="Next output sheet" onClick={() => setSheetIndex((v) => Math.min(count - 1, v + 1))} disabled={!file || sheetIndex >= count - 1}><ChevronRight size={16} /></button>
             </div>
             <span className={styles.sheetDimensions}>{dimensions ? Math.round(dimensions.width / MM_TO_PT) + ' × ' + Math.round(dimensions.height / MM_TO_PT) + ' mm' : 'A4 · Portrait'}</span>
           </div>
         </section>
         <aside className={styles.settingsPanel}>
-          <div className={styles.panelHeading}><div><h2>Layout settings</h2><p>Fine-tune your output sheet</p></div><button type="button" className={styles.resetBtn} onClick={() => setSettings(DEFAULTS)}><RotateCcw size={13} /> Reset</button></div>
-          <section className={styles.uploadSection} aria-labelledby="source-pdf-heading">
-            <div className={styles.sectionTitle}><h3 id="source-pdf-heading">Source PDF</h3>{file && <span className={styles.readyTag}><i /> Ready</span>}</div>
-            {!file && <div className={styles.sourceEmpty}>
-              <span className={styles.sourceUploadIcon}><Upload size={16} /></span>
-              <span className={styles.sourceInstruction}>Select a PDF for your sheet preview</span>
-              <button type="button" className={styles.sourceUploadBtn} disabled={busyLoading} onClick={open}><Upload size={14} /> Upload PDF</button>
-              {fileError && <p className={styles.errorMessage} role="alert">{fileError}</p>}
+          <div className={styles.panelHeading}><div><h2>Layout settings</h2><p>Fine-tune your output sheet</p></div><button type="button" className={styles.resetBtn} onClick={() => setSettings(DEFAULTS)}><RotateCcw size={12} /> Reset</button></div>
+          <div className={styles.settingsBody}>
+            <section className={styles.uploadSection} aria-labelledby="source-pdf-heading">
+              <div className={styles.sectionTitle}><h3 id="source-pdf-heading">Source PDF</h3>{file && <span className={styles.readyTag}><i /> Ready</span>}</div>
+              {!file && <div className={styles.sourceEmpty}>
+                <span className={styles.sourceUploadIcon}><Upload size={14} /></span>
+                <span className={styles.sourceInstruction}>Select a PDF for your sheet preview</span>
+                <button type="button" className={styles.sourceUploadBtn} disabled={busyLoading} onClick={open}><Upload size={13} /> Upload PDF</button>
+                {fileError && <p className={styles.errorMessage} role="alert">{fileError}</p>}
+              </div>}
+              {file && <div className={styles.fileCard}>
+                <div className={styles.fileIcon}><FileText size={16} /></div>
+                <div className={styles.fileDetails}><strong title={file.source.name}>{file.source.name}</strong><span>{readableSize(file.source.size)} <i /> {pageCount} {pageCount === 1 ? 'page' : 'pages'}</span></div>
+                <button type="button" className={styles.changePdfBtn} disabled={busyLoading} onClick={open}><Upload size={13} /> Change PDF</button>
+                <button type="button" className={styles.iconBtn} aria-label="Remove PDF" disabled={busyLoading} onClick={removeFile}><X size={14} /></button>
+              </div>}
+              {file && fileError && <p className={styles.errorMessage} role="alert">{fileError}</p>}
+              <p className={styles.privacyNote}><Info size={12} /> Processed locally on this device.</p>
+            </section>
+            <section className={styles.settingSection}><h3>Pages per sheet</h3><div className={styles.presetGrid}>{LAYOUT_PRESETS.map((preset) => {
+              const shape = preset[settings.orientation]
+              return <button type="button" key={preset.id} className={styles.presetCard + (settings.preset === preset.id ? ' ' + styles.presetSelected : '')} onClick={() => update('preset', preset.id)} aria-pressed={settings.preset === preset.id}>
+                <span className={styles.miniGrid} style={{ '--columns': shape[0], '--rows': shape[1] }}>{Array.from({ length: preset.count }, (_, index) => <i key={index} />)}</span>
+                <span className={styles.presetName}>{preset.label}</span><span className={styles.presetShape}>{shape[0]} × {shape[1]}</span>
+                {settings.preset === preset.id && <Check size={13} className={styles.presetCheck} />}
+              </button>
+            })}</div></section>
+            <section className={styles.settingSection}>
+              <h3>Paper</h3><div className={styles.segmented} role="group" aria-label="Output paper">{[['A4', 'A4'], ['A3', 'A3'], ['Letter', 'US Letter'], ['Original', 'Original']].map(([value, label]) => <button type="button" key={value} className={settings.paper === value ? styles.segmentActive : ''} aria-pressed={settings.paper === value} onClick={() => update('paper', value)}>{label}</button>)}</div>
+              {settings.paper === 'Original' && <div className={styles.infoNote}><Info size={13} /> Uses the first source page’s size for every sheet when pages have mixed dimensions.</div>}
+              <div className={styles.orientationRow}><span>Orientation</span><div className={styles.segmented} role="group" aria-label="Sheet orientation">{[['portrait', 'Portrait'], ['landscape', 'Landscape']].map(([value, label]) => <button type="button" key={value} className={settings.orientation === value ? styles.segmentActive : ''} aria-pressed={settings.orientation === value} onClick={() => update('orientation', value)}>{label}</button>)}</div></div>
+            </section>
+            <section className={styles.settingSection}><div className={styles.sectionTitle}><h3>Spacing</h3><button type="button" className={styles.inlineReset} onClick={() => setSettings((s) => ({ ...s, marginMm: 0, gapXmm: 0, gapYmm: 0 }))}>Default</button></div>
+              <RangeSetting id="margin" label="Outer margins" value={settings.marginMm} min={0} max={30} onChange={(v) => update('marginMm', v)} />
+              <div className={styles.gapFields}><RangeSetting id="gap-x" label="Horizontal gap" value={settings.gapXmm} min={0} max={15} onChange={(v) => update('gapXmm', v)} /><RangeSetting id="gap-y" label="Vertical gap" value={settings.gapYmm} min={0} max={15} onChange={(v) => update('gapYmm', v)} /></div>
+              {layout && layout.error && <p className={styles.validationError} role="alert">{layout.error}</p>}
+            </section>
+            <section className={styles.settingSection}><h3>Page details</h3>
+              <label className={styles.checkRow}><input type="checkbox" checked={settings.borders} onChange={(event) => update('borders', event.target.checked)} /><span className={styles.customCheck}><Check size={12} /></span><span><strong>Cell borders</strong><small>Outline each page position</small></span></label>
+              <label className={styles.checkRow}><input type="checkbox" checked={settings.labels} onChange={(event) => update('labels', event.target.checked)} /><span className={styles.customCheck}><Check size={12} /></span><span><strong>Page labels</strong><small>Show original page numbers</small></span></label>
+            </section>
+            <p className={styles.limitationNote}>Page content stays vector. Interactive fields, comments, links, and digital signatures are not carried into the new PDF.</p>
+          </div>
+          <div className={styles.exportWrap}>
+            <button type="button" className={styles.exportBtn} onClick={exportPdf} disabled={!file || !layout || !layout.value || busy || busyLoading}>{busy ? <><Loader2 size={16} className={styles.spin} /> Creating your PDF…</> : <><ArrowDownToLine size={16} /> Export PDF <ChevronRight size={15} /></>}</button>
+            {busy && <p className={styles.processingNote} role="status">Arranging {pageCount} pages in your browser. This may take a moment.</p>}
+            {output && <div className={styles.successBox} role="status">
+              <div className={styles.successHeader}>
+                <span className={styles.successBadge}><Check size={14} /></span>
+                <div className={styles.successMeta}>
+                  <strong>PDF ready</strong>
+                  <span>{output.pages} output {output.pages === 1 ? 'sheet' : 'sheets'}</span>
+                </div>
+              </div>
+              <div className={`${styles.successActions} ${supportsFileShare ? styles.successActionsThree : ''}`}>
+                <a href={output.url} download={output.filename} className={styles.successPrimaryBtn}><ArrowDownToLine size={14} /> Save PDF</a>
+                <a href={output.url} target="_blank" rel="noreferrer"><FileText size={14} /> Open PDF</a>
+                {supportsFileShare && <button type="button" onClick={sharePdf}><Share2 size={14} /> Share</button>}
+              </div>
             </div>}
-            {file && <div className={styles.fileCard}>
-              <div className={styles.fileIcon}><FileText size={18} /></div>
-              <div className={styles.fileDetails}><strong title={file.source.name}>{file.source.name}</strong><span>{readableSize(file.source.size)} <i /> {pageCount} {pageCount === 1 ? 'page' : 'pages'}</span></div>
-              <button type="button" className={styles.changePdfBtn} disabled={busyLoading} onClick={open}><Upload size={14} /> Change PDF</button>
-              <button type="button" className={styles.iconBtn} aria-label="Remove PDF" disabled={busyLoading} onClick={removeFile}><X size={15} /></button>
-            </div>}
-            {file && fileError && <p className={styles.errorMessage} role="alert">{fileError}</p>}
-            <p className={styles.privacyNote}><Info size={13} /> Processed locally on this device.</p>
-          </section>
-          <section className={styles.settingSection}><h3>Pages per sheet</h3><div className={styles.presetGrid}>{LAYOUT_PRESETS.map((preset) => {
-            const shape = preset[settings.orientation]
-            return <button type="button" key={preset.id} className={styles.presetCard + (settings.preset === preset.id ? ' ' + styles.presetSelected : '')} onClick={() => update('preset', preset.id)} aria-pressed={settings.preset === preset.id}>
-              <span className={styles.miniGrid} style={{ '--columns': shape[0], '--rows': shape[1] }}>{Array.from({ length: preset.count }, (_, index) => <i key={index} />)}</span>
-              <span className={styles.presetName}>{preset.label}</span><span className={styles.presetShape}>{shape[0]} × {shape[1]}</span>
-              {settings.preset === preset.id && <Check size={15} className={styles.presetCheck} />}
-            </button>
-          })}</div></section>
-          <section className={styles.settingSection}>
-            <h3>Paper</h3><div className={styles.segmented} role="group" aria-label="Output paper">{[['A4', 'A4'], ['A3', 'A3'], ['Letter', 'US Letter'], ['Original', 'Original']].map(([value, label]) => <button type="button" key={value} className={settings.paper === value ? styles.segmentActive : ''} aria-pressed={settings.paper === value} onClick={() => update('paper', value)}>{label}</button>)}</div>
-            {settings.paper === 'Original' && <div className={styles.infoNote}><Info size={14} /> Uses the first source page’s size for every sheet when pages have mixed dimensions.</div>}
-            <div className={styles.orientationRow}><span>Orientation</span><div className={styles.segmented} role="group" aria-label="Sheet orientation">{[['portrait', 'Portrait'], ['landscape', 'Landscape']].map(([value, label]) => <button type="button" key={value} className={settings.orientation === value ? styles.segmentActive : ''} aria-pressed={settings.orientation === value} onClick={() => update('orientation', value)}>{label}</button>)}</div></div>
-          </section>
-          <section className={styles.settingSection}><div className={styles.sectionTitle}><h3>Spacing</h3><button type="button" className={styles.inlineReset} onClick={() => setSettings((s) => ({ ...s, marginMm: 0, gapXmm: 0, gapYmm: 0 }))}>Default</button></div>
-            <RangeSetting id="margin" label="Outer margins" value={settings.marginMm} min={0} max={30} onChange={(v) => update('marginMm', v)} />
-            <div className={styles.gapFields}><RangeSetting id="gap-x" label="Horizontal gap" value={settings.gapXmm} min={0} max={15} onChange={(v) => update('gapXmm', v)} /><RangeSetting id="gap-y" label="Vertical gap" value={settings.gapYmm} min={0} max={15} onChange={(v) => update('gapYmm', v)} /></div>
-            {layout && layout.error && <p className={styles.validationError} role="alert">{layout.error}</p>}
-          </section>
-          <section className={styles.settingSection}><h3>Page details</h3>
-            <label className={styles.checkRow}><input type="checkbox" checked={settings.borders} onChange={(event) => update('borders', event.target.checked)} /><span className={styles.customCheck}><Check size={12} /></span><span><strong>Cell borders</strong><small>Outline each page position</small></span></label>
-            <label className={styles.checkRow}><input type="checkbox" checked={settings.labels} onChange={(event) => update('labels', event.target.checked)} /><span className={styles.customCheck}><Check size={12} /></span><span><strong>Page labels</strong><small>Show original page numbers</small></span></label>
-          </section>
-          <p className={styles.limitationNote}>Page content stays vector. Interactive fields, comments, links, and digital signatures are not carried into the new PDF.</p>
-          <button type="button" className={styles.exportBtn} onClick={exportPdf} disabled={!file || !layout || !layout.value || busy || busyLoading}>{busy ? <><Loader2 size={17} className={styles.spin} /> Creating your PDF…</> : <><ArrowDownToLine size={17} /> Export PDF <ChevronRight size={16} /></>}</button>
-          {busy && <p className={styles.processingNote} role="status">Arranging {pageCount} pages in your browser. This may take a moment.</p>}
-          {output && <div className={styles.successBox} role="status"><Check size={16} /><div><strong>PDF ready</strong><span>{output.pages} output {output.pages === 1 ? 'sheet' : 'sheets'}</span></div><a href={output.url} download={output.filename}><ArrowDownToLine size={14} /> Save PDF</a><a href={output.url} target="_blank" rel="noreferrer"><FileText size={14} /> Open PDF</a>{supportsFileShare && <button type="button" onClick={sharePdf}><Share2 size={14} /> Share</button>}</div>}
-          {error && <p className={styles.errorMessage} role="alert">{error}</p>}
+            {error && <p className={styles.errorMessage} role="alert">{error}</p>}
+          </div>
         </aside>
       </div>
     </main>
