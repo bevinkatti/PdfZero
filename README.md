@@ -51,6 +51,7 @@ Edit, organize, secure, and optimize PDFs directly in your browser - all free, a
 - Add, replace, and remove images *(coming soon)*
 
 ### Organize  
+- **Image to PDF Studio** - convert JPG, PNG, and WebP images into custom PDFs with live preview, grid layouts, and quality presets
 - **Multi-page layout** - arrange and export multiple pages in a single print-ready view
 - Merge multiple PDFs with drag-to-reorder
 - Split PDF by page range
@@ -119,6 +120,7 @@ src/
     Editor.jsx       # Main PDF editor
     Tools.jsx        # Individual tool UIs
     MultiPageLayout.jsx  # Multi-page layout tool
+    ImageToPdf.jsx       # Image to PDF studio
   store/
     pdfStore.js      # Zustand global state
   styles/
@@ -189,6 +191,7 @@ The browser-only implementation can be excellent for simple and moderately compl
 - [x] Merge, split, compress tools
 - [x] Watermark, rotate, page management
 - [x] Multi-page layout
+- [x] Image to PDF Studio (JPG, PNG, WebP)
 - [x] Preserve richer original text-run metadata for export fitting
 - [x] Fit edited text back to the original run width during pdf-lib export
 - [ ] Packaged fallback font registry with width-vector matching

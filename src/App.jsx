@@ -6,6 +6,7 @@ import Landing from './pages/Landing.jsx'
 import Editor from './pages/Editor.jsx'
 import Tools from './pages/Tools.jsx'
 import MultiPageLayout from './pages/MultiPageLayout.jsx'
+import ImageToPdf from './pages/ImageToPdf.jsx'
 import SEOLanding from './SEOLanding.jsx'
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/editor" element={<Editor />} />
         <Route path="/tools" element={<Tools />} />
         <Route path="/tools/multi-page-layout" element={<MultiPageLayout />} />
+        <Route path="/tools/image-to-pdf" element={<ImageToPdf />} />
         <Route path="/tools/:toolId" element={<Tools />} />
       </Routes>
       <Toaster

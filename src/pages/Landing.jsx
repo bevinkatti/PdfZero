@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   FileText, Edit3, Scissors, Merge, ScanLine, Zap,
   Lock, Globe, ChevronRight, Check, X, Github,
-  Image, RotateCcw, FileDown, Grid2X2,
+  Image, Images, RotateCcw, FileDown, Grid2X2,
   Eye, Droplets, FileSearch
 } from 'lucide-react'
 import Navbar from '../components/layout/Navbar.jsx'
@@ -15,6 +15,7 @@ const FEATURES = [
   { icon: Merge, label: 'Merge PDFs', desc: 'Drag and drop to combine multiple PDFs with full page-order control.' },
   { icon: Scissors, label: 'Split PDF', desc: 'Split by page ranges, every N pages, or extract individual pages.' },
   { icon: Image, label: 'Edit images', desc: 'Add, remove, replace, or reposition images anywhere in a PDF.' },
+  { icon: Images, label: 'Image to PDF Studio', desc: 'Convert JPG, PNG, and WebP images into a custom PDF with live preview, layout grids, and compression.', to: '/tools/image-to-pdf' },
   { icon: Grid2X2, label: 'Multi-Page Layout Studio', desc: 'Arrange multiple PDF pages on a single sheet. Customize layouts, spacing, paper size, and export your PDF.', to: '/tools/multi-page-layout' },
   { icon: FileDown, label: 'Compress', desc: 'Reduce PDF file size by up to 80% using browser-native object stream compression.' },
   { icon: RotateCcw, label: 'Rotate and reorder', desc: 'Rotate individual pages and drag them into the right order visually.' },
