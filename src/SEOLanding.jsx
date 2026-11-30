@@ -16,6 +16,7 @@ const seoStyle = {
 
 const FEATURES = [
   'Edit text directly in any PDF — no conversion needed',
+  'Convert JPG, PNG, and WebP images into custom multi-page PDFs',
   'Multi-page layout for print-ready output',
   'Annotate PDFs with highlights, comments, and shapes',
   'Merge multiple PDF files into one document',

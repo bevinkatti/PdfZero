@@ -1,9 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import {
-  FileText, Edit3, Scissors, Merge, ScanLine, Zap,
+  FileText, Edit3, Scissors, Merge, Zap,
   Lock, Globe, ChevronRight, Check, X, Github,
-  Image, RotateCcw, FileDown, Grid2X2,
+  Image, Images, RotateCcw, FileDown, Grid2X2,
   Eye, Droplets, FileSearch
 } from 'lucide-react'
 import Navbar from '../components/layout/Navbar.jsx'
@@ -11,7 +11,7 @@ import styles from './Landing.module.css'
 
 const FEATURES = [
   { icon: Edit3, label: 'Edit existing text', desc: 'Click any text in a PDF. Edit in-place with automatic font detection. Change size, color, or font.', tag: 'Killer feature' },
-  { icon: ScanLine, label: 'OCR scanner', desc: 'Make scanned and image PDFs searchable and editable with Tesseract.js - runs 100% offline.', tag: 'AI-powered' },
+  { icon: Images, label: 'Image to PDF Studio', desc: 'Convert JPG, PNG, and WebP images into a custom PDF with live preview, layout grids, and compression.', to: '/tools/image-to-pdf' },
   { icon: Merge, label: 'Merge PDFs', desc: 'Drag and drop to combine multiple PDFs with full page-order control.' },
   { icon: Scissors, label: 'Split PDF', desc: 'Split by page ranges, every N pages, or extract individual pages.' },
   { icon: Image, label: 'Edit images', desc: 'Add, remove, replace, or reposition images anywhere in a PDF.' },
