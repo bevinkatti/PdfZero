@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import {
-  FileText, Edit3, Scissors, Merge, ScanLine, Zap,
+  FileText, Edit3, Scissors, Merge, Zap,
   Lock, Globe, ChevronRight, Check, X, Github,
   Image, Images, RotateCcw, FileDown, Grid2X2,
   Eye, Droplets, FileSearch
@@ -11,11 +11,10 @@ import styles from './Landing.module.css'
 
 const FEATURES = [
   { icon: Edit3, label: 'Edit existing text', desc: 'Click any text in a PDF. Edit in-place with automatic font detection. Change size, color, or font.', tag: 'Killer feature' },
-  { icon: ScanLine, label: 'OCR scanner', desc: 'Make scanned and image PDFs searchable and editable with Tesseract.js - runs 100% offline.', tag: 'AI-powered' },
+  { icon: Images, label: 'Image to PDF Studio', desc: 'Convert JPG, PNG, and WebP images into a custom PDF with live preview, layout grids, and compression.', to: '/tools/image-to-pdf' },
   { icon: Merge, label: 'Merge PDFs', desc: 'Drag and drop to combine multiple PDFs with full page-order control.' },
   { icon: Scissors, label: 'Split PDF', desc: 'Split by page ranges, every N pages, or extract individual pages.' },
   { icon: Image, label: 'Edit images', desc: 'Add, remove, replace, or reposition images anywhere in a PDF.' },
-  { icon: Images, label: 'Image to PDF Studio', desc: 'Convert JPG, PNG, and WebP images into a custom PDF with live preview, layout grids, and compression.', to: '/tools/image-to-pdf' },
   { icon: Grid2X2, label: 'Multi-Page Layout Studio', desc: 'Arrange multiple PDF pages on a single sheet. Customize layouts, spacing, paper size, and export your PDF.', to: '/tools/multi-page-layout' },
   { icon: FileDown, label: 'Compress', desc: 'Reduce PDF file size by up to 80% using browser-native object stream compression.' },
   { icon: RotateCcw, label: 'Rotate and reorder', desc: 'Rotate individual pages and drag them into the right order visually.' },
